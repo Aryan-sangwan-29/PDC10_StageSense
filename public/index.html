@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StageSense | Event Layout Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="brand-mark">S</span><span>stage<span class="brand-light">sense</span></span></a>
+    <nav><a class="active" href="#planner">Planner</a><a href="#saved">My layouts</a></nav>
+    <span class="top-note"><span class="status-dot"></span> Workspace ready</span>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div>
+        <div class="eyebrow"><span></span> EVENT SPACE, REIMAGINED</div>
+        <h1>Plan your fest<br><em>your way.</em></h1>
+        <p>Arrange your stage, VIP zone, stalls, seating and crowd barriers in one simple college fest planner.</p>
+        <a class="primary-btn hero-btn" href="#planner">Start planning <span>↗</span></a>
+      </div>
+      <div class="hero-art">
+        <div class="art-card art-back"><span>YOUR SPACE</span><div class="art-lines"></div></div>
+        <div class="art-card art-front"><div class="art-top"><span>LAYOUT PREVIEW</span><span class="mini-dot"></span></div><div class="mini-stage">STAGE</div><div class="mini-seats"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="art-footer"><b>01</b><span>Designed around your event</span></div></div>
+        <div class="floating-tag">✦ &nbsp; Your vision, mapped out</div>
+      </div>
+    </section>
+
+    <section class="planner-section" id="planner">
+      <div class="section-heading"><div><div class="eyebrow">LET'S GET STARTED</div><h2>Build your event layout</h2><p>Tell us about your venue and what your event needs.</p></div><div class="step-pill"><span>01</span> Venue details <b>—</b> <span>02</span> Layout editor</div></div>
+      <div class="setup-grid">
+        <div class="panel venue-panel">
+          <div class="panel-title"><span class="number">01</span><div><h3>Your venue</h3><p>Give your space a few details.</p></div></div>
+          <label class="field-label">Layout name<input id="layoutName" type="text" placeholder="e.g. College fest 2027"></label>
+          <label class="field-label">Event type<select id="eventType"><option value="College fest" selected>College fest</option><option value="Wedding">Wedding</option><option value="Conference">Conference</option><option value="Birthday">Birthday</option><option value="Corporate event">Corporate event</option><option value="Other">Other</option></select></label>
+          <div class="two-fields"><label class="field-label">Guests expected<input id="guests" type="number" min="1" value="100"></label><label class="field-label">Hall width (m)<input id="hallWidth" type="number" min="5" value="20"></label></div>
+          <label class="field-label">Hall length (m)<input id="hallLength" type="number" min="5" value="30"></label>
+          <div class="upload-area" id="uploadArea"><input id="venuePhoto" type="file" accept="image/*" hidden><div class="upload-icon">↥</div><div><b>Upload venue photo</b><p>PNG or JPG, up to 8 MB</p></div><button type="button" class="text-btn" id="choosePhoto">Choose photo</button></div>
+          <div id="photoPreview" class="photo-preview hidden"><img id="previewImage" alt="Venue preview"><span id="photoName"></span><button type="button" id="removePhoto">Remove</button></div>
+          <div class="small-note">A photo is used as a visual reference. Add accurate dimensions for a useful floor plan.</div>
+        </div>
+
+        <div class="panel needs-panel">
+          <div class="panel-title"><span class="number">02</span><div><h3>What do you need?</h3><p>Select the features you want in your space.</p></div></div>
+          <div class="choice-grid">
+            <label class="choice selected"><input type="checkbox" value="stage" checked><span class="choice-icon">▰</span><b>Main stage</b><small>Performances and DJ</small></label>
+            <label class="choice selected"><input type="checkbox" value="seating" checked><span class="choice-icon">▦</span><b>General chairs</b><small>Audience seating</small></label>
+            <label class="choice"><input type="checkbox" value="vip" checked><span class="choice-icon">♛</span><b>VIP zone</b><small>VIP seats and enclosure</small></label>
+            <label class="choice"><input type="checkbox" value="stall"><span class="choice-icon">▱</span><b>Food / activity stalls</b><small>Canopy stalls</small></label>
+            <label class="choice"><input type="checkbox" value="barricade" checked><span class="choice-icon">▥</span><b>Barricading</b><small>In front of stage</small></label>
+            <label class="choice"><input type="checkbox" value="fence"><span class="choice-icon">▤</span><b>Boundary fence</b><small>Mark event boundary</small></label>
+            <label class="choice"><input type="checkbox" value="sound" checked><span class="choice-icon">♫</span><b>Sound system</b><small>Speakers and control</small></label>
+            <label class="choice"><input type="checkbox" value="lighting"><span class="choice-icon">☼</span><b>Lighting towers</b><small>Outdoor lighting</small></label>
+            <label class="choice"><input type="checkbox" value="food"><span class="choice-icon">♨</span><b>Food court</b><small>Eating tables</small></label>
+            <label class="choice"><input type="checkbox" value="greenroom"><span class="choice-icon">▣</span><b>Green room</b><small>Artist / performer area</small></label>
+            <label class="choice"><input type="checkbox" value="entry" checked><span class="choice-icon">↗</span><b>Main entry gate</b><small>Guest entry point</small></label>
+            <label class="choice"><input type="checkbox" value="firstaid"><span class="choice-icon">+</span><b>First-aid desk</b><small>Help and support point</small></label>
+          </div>
+          <div class="preference-box"><div><b>Layout preference</b><p>What matters most for this event?</p></div><select id="preference"><option value="balanced">Balanced fest layout</option><option value="seating">More audience seating</option><option value="space">More open walking space</option></select></div>
+          <button class="primary-btn generate-btn" id="generateBtn">Generate my layout <span>✦</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="editor-section hidden" id="editor">
+      <div class="section-heading editor-heading"><div><div class="eyebrow">YOUR SPACE, YOUR CALL</div><h2>Fine-tune your layout</h2><p>Drag items around the floor plan. Select an item to move, rotate or resize it.</p></div><div class="editor-actions"><button class="outline-btn" id="resetBtn">Reset layout</button><button class="primary-btn" id="saveBtn">Save layout <span>↗</span></button></div></div>
+      <div class="editor-grid">
+        <aside class="panel tools-panel"><h3>Layout elements</h3><p class="muted">Add items to your floor plan.</p><div class="tool-list"><button class="tool" data-add="chair"><span>♧</span><b>Chair</b><small>General audience seat</small><i>+</i></button><button class="tool" data-add="vipchair"><span>♛</span><b>VIP chair</b><small>Reserved seat</small><i>+</i></button><button class="tool" data-add="stage"><span>▰</span><b>Stage</b><small>Main performance stage</small><i>+</i></button><button class="tool" data-add="stall"><span>▱</span><b>Canopy stall</b><small>Food / activity stall</small><i>+</i></button><button class="tool" data-add="barricade"><span>▥</span><b>Barricade</b><small>Audience control line</small><i>+</i></button><button class="tool" data-add="fence"><span>▤</span><b>Fence</b><small>Event boundary section</small><i>+</i></button><button class="tool" data-add="speaker"><span>♫</span><b>Speaker</b><small>Sound equipment</small><i>+</i></button><button class="tool" data-add="light"><span>☼</span><b>Light tower</b><small>Outdoor lighting</small><i>+</i></button><button class="tool" data-add="table"><span>◉</span><b>Food table</b><small>Food court seating</small><i>+</i></button><button class="tool" data-add="greenroom"><span>▣</span><b>Green room</b><small>Artist waiting area</small><i>+</i></button><button class="tool" data-add="firstaid"><span>+</span><b>First aid</b><small>Help desk</small><i>+</i></button><button class="tool" data-add="entry"><span>↗</span><b>Entry gate</b><small>Main guest entry</small><i>+</i></button></div><div class="selected-box">
+            <b>Selected item</b>
+            <p id="selectedName">Nothing selected</p>
+            <div class="edit-controls">
+              <span class="control-label">Rotate</span>
+              <div class="control-buttons">
+                <button type="button" class="small-control" id="rotateLeft" disabled>↶ 15°</button>
+                <button type="button" class="small-control" id="rotateRight" disabled>↷ 15°</button>
+              </div>
+              <label class="range-label">Width <output id="widthValue">—</output><input id="itemWidth" type="range" min="18" max="320" value="100" disabled></label>
+              <label class="range-label">Height <output id="heightValue">—</output><input id="itemHeight" type="range" min="18" max="260" value="60" disabled></label>
+              <button type="button" class="small-control reset-size" id="resetSize" disabled>Reset size</button>
+            </div>
+            <button class="danger-btn" id="deleteBtn" disabled>Remove selected item</button>
+          </div></aside>
+        <div class="panel canvas-panel"><div class="canvas-toolbar"><div><b>Floor plan</b><span id="dimensionLabel">20m × 30m</span></div><div class="canvas-legend"><span><i class="legend-stage"></i>Stage</span><span><i class="legend-seat"></i>Seating</span><span><i class="legend-feature"></i>Other</span></div></div><div class="canvas-wrap"><canvas id="layoutCanvas" width="900" height="650"></canvas></div><div class="canvas-footer"><span><i class="status-dot"></i> Editable floor plan</span><span id="itemCount">0 items</span></div></div>
+        <aside class="panel insights-panel"><h3>Layout insights</h3><p class="muted">A quick check of your current plan.</p><div class="insight-card"><span class="insight-icon">♙</span><div><small>Guest count</small><b id="guestInsight">100 guests</b></div></div><div class="insight-card"><span class="insight-icon">▦</span><div><small>Items placed</small><b id="placedInsight">0 items</b></div></div><div class="insight-card"><span class="insight-icon">⌗</span><div><small>Space check</small><b id="spaceInsight">Looks clear</b></div></div><div class="tip-box"><b>Planning tip</b><p id="tipText">Keep a clear path from the entrance to the main event area.</p></div><button class="outline-btn full-btn" id="downloadBtn">↓ Download layout as PDF</button><button class="text-btn full-btn" id="newLayoutBtn">Start a new layout</button></aside>
+      </div>
+      <p class="disclaimer">Planning preview only. This tool does not certify emergency exits, fire safety, structural capacity or acoustic performance. Confirm final arrangements with your venue and qualified professionals.</p>
+    </section>
+
+    <section class="saved-section" id="saved"><div class="section-heading"><div><div class="eyebrow">PICK UP WHERE YOU LEFT OFF</div><h2>Your saved layouts</h2><p>Your saved event plans will appear here.</p></div><button class="outline-btn" id="refreshSaved">↻ Refresh</button></div><div id="savedLayouts" class="saved-grid"><div class="empty-state"><span>▤</span><b>No saved layouts yet</b><p>Generate and save your first event layout to see it here.</p></div></div></section>
+  </main>
+  <footer><a class="brand" href="#home"><span class="brand-mark">S</span><span>stage<span class="brand-light">sense</span></span></a><span>Thoughtful spaces. Better events.</span><span>© 2026 StageSense</span></footer>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

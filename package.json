@@ -1,0 +1,20 @@
+{
+  "name": "stagesense",
+  "version": "1.0.0",
+  "description": "Beginner-friendly event layout planner",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "db:generate": "prisma generate",
+    "db:push": "prisma db push"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.0",
+    "express": "^4.21.2",
+    "multer": "^2.0.2"
+  },
+  "devDependencies": {
+    "prisma": "^6.19.0"
+  }
+}
