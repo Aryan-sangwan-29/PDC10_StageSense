@@ -2,7 +2,7 @@
 
 A college fest ground planner made with HTML, CSS, JavaScript, Node.js, Express, Prisma and SQLite.
 
-## versal link : https://pdc-10-stage-sense.vercel.app/
+## vercel link : https://pdc-10-stage-sense.vercel.app/
 
 ## Folder structure
 
